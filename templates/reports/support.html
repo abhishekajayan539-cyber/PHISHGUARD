@@ -1,0 +1,90 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4">Feedback &amp; Complaints</h2>
+
+  <div class="row g-4 mb-5">
+    <div class="col-md-6">
+      <div class="card p-4 shadow-sm h-100">
+        <h4 class="mb-3">Send Feedback</h4>
+        {% if feedback_saved %}
+          <div class="alert alert-success">Thank you! Your feedback has been submitted.</div>
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="feedback">
+          <div class="mb-3">
+            <label class="form-label">Your feedback</label>
+            <textarea name="message" rows="4" class="form-control" placeholder="Share suggestions or how PhishGuard helped you..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-success">Submit Feedback</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-4 shadow-sm h-100">
+        <h4 class="mb-3">Submit a Complaint</h4>
+        {% if complaint_saved %}
+          <div class="alert alert-success">Your complaint has been sent to the admin team.</div>
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="complaint">
+          <div class="mb-3">
+            <label class="form-label">Subject</label>
+            <input type="text" name="subject" class="form-control" placeholder="e.g., False scan result or account issue" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Complaint details</label>
+            <textarea name="message" rows="3" class="form-control" placeholder="Describe the issue clearly..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-danger">Submit Complaint</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="mb-3">Your Complaints &amp; Admin Replies</h4>
+  <table class="table table-bordered mb-5">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>Message</th>
+        <th>Admin Reply</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in my_complaints %}
+      <tr>
+        <td>{{ c.subject }}</td>
+        <td>{{ c.message }}</td>
+        <td>
+          {% if c.admin_reply %}
+            <span class="text-success fw-semibold">{{ c.admin_reply }}</span>
+          {% else %}
+            <span class="text-muted">Pending reply</span>
+          {% endif %}
+        </td>
+        <td>{{ c.created_at|date:"d M Y H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">No complaints submitted yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4 class="mb-3">Your Submitted Feedback</h4>
+  <ul class="list-group">
+    {% for f in my_feedbacks %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span>{{ f.message }}</span>
+        <span class="text-muted small">{{ f.created_at|date:"d M Y H:i" }}</span>
+      </li>
+    {% empty %}
+      <li class="list-group-item text-muted">No feedback submitted yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

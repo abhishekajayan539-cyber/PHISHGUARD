@@ -1,0 +1,68 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4">Scan History</h2>
+
+  <h4>URL Scans</h4>
+  <table class="table table-bordered mb-5">
+    <thead>
+      <tr>
+        <th>URL</th>
+        <th>Category</th>
+        <th>Score</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in url_scans %}
+      <tr>
+        <td>{{ item.url }}</td>
+        <td>{{ item.category|title }}</td>
+        <td>{{ item.score }}</td>
+        <td>{{ item.created_at|date:"d M Y H:i" }}</td>
+        <td>
+          <form method="post" action="{% url 'delete_url_scan' item.pk %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No URL scans yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4>Message Scans</h4>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Message</th>
+        <th>Category</th>
+        <th>Score</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in msg_scans %}
+      <tr>
+        <td>{{ item.text|truncatechars:80 }}</td>
+        <td>{{ item.category|title }}</td>
+        <td>{{ item.score }}</td>
+        <td>{{ item.created_at|date:"d M Y H:i" }}</td>
+        <td>
+          <form method="post" action="{% url 'delete_msg_scan' item.pk %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No message scans yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

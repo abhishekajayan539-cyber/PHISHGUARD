@@ -1,0 +1,50 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4" style="max-width: 780px;">
+  <h2 class="mb-3">Report a Scam</h2>
+  <p class="text-muted">Submit a suspicious website link, details, and an optional screenshot for review.</p>
+
+  {% if submitted %}
+  <div class="alert alert-success">Thank you! Your threat report has been submitted for review.</div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="card p-4 shadow-sm mb-5">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">Suspicious URL</label>
+      <input type="url" name="url" class="form-control" placeholder="https://suspicious-site.example" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Details</label>
+      <textarea name="details" rows="4" class="form-control" placeholder="Describe how you received the link or why it looks suspicious..." required></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Screenshot (optional)</label>
+      <input type="file" name="screenshot" accept="image/*" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-success">Submit Report</button>
+  </form>
+
+  <h4 class="mb-3">Your Submitted Reports</h4>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>URL</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in my_reports %}
+      <tr>
+        <td>{{ r.url }}</td>
+        <td>{{ r.get_status_display }}</td>
+        <td>{{ r.created_at|date:"d M Y H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3">No reports submitted yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

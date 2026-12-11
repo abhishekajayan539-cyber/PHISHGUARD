@@ -1,0 +1,63 @@
+﻿{% extends "base.html" %}
+{% block title %}Check a link or message · PhishGuard{% endblock %}
+{% block content %}
+<section class="pg-hero">
+  <div class="container">
+    <h1>Got a link or message that feels off?<br>Check it before you tap.</h1>
+    <p class="lead-sm">Paste a website address or the text of an SMS or email. PhishGuard shows how risky it looks and why.</p>
+
+    <div class="pg-scanner">
+      <div class="pg-tabs" role="tablist">
+        <button type="button" class="pg-tab active" data-target="url-form" role="tab">Website link</button>
+        <button type="button" class="pg-tab" data-target="msg-form" role="tab">SMS or email text</button>
+      </div>
+
+      <form id="url-form" class="pg-pane" method="post" action="/scan/url/">
+        {% csrf_token %}
+        <label for="url">Website address</label>
+        <div class="pg-row">
+          <input id="url" name="url" type="text" placeholder="https://example-bank-login.com" required>
+          <button class="pg-btn" type="submit">Check link</button>
+        </div>
+      </form>
+
+      <form id="msg-form" class="pg-pane" method="post" action="/scan/message/" hidden>
+        {% csrf_token %}
+        <label for="message">Message text</label>
+        <textarea id="message" name="message" rows="5" placeholder="Paste the message here" required></textarea>
+        <button class="pg-btn" type="submit">Check message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% if result %}
+<section class="container pg-result-wrap">
+  <article class="pg-result pg-{{ result.category }}">
+    <div class="pg-verdict">
+      <span class="pg-dot"></span>
+      <div>
+        <h2>{{ result.label }}</h2>
+        <p>Risk score: <strong>{{ result.score }}%</strong></p>
+      </div>
+    </div>
+    <div class="pg-meter"><span style="width: {{ result.score }}%"></span></div>
+
+    <h3>Why we think so</h3>
+    <ul class="pg-reasons">
+      {% for r in result.reasons %}<li>{{ r }}</li>{% empty %}<li>No warning signs were found in this input.</li>{% endfor %}
+    </ul>
+    <p class="pg-note">A low score does not prove something is safe. When in doubt, open the official app or website yourself.</p>
+  </article>
+</section>
+{% endif %}
+
+<section class="container pg-tips">
+  <h2>Quick signs of a scam</h2>
+  <div class="row g-4">
+    <div class="col-md-4"><h3>Urgent pressure</h3><p>"Account blocked in 24 hours" is designed to stop you thinking.</p></div>
+    <div class="col-md-4"><h3>Look-alike address</h3><p>Check the spelling of the domain. <code>sbi-secure-login.com</code> is not sbi.co.in.</p></div>
+    <div class="col-md-4"><h3>Requests for secrets</h3><p>Banks never ask for your OTP, PIN or password by message.</p></div>
+  </div>
+</section>
+{% endblock %}

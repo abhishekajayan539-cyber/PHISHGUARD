@@ -1,0 +1,31 @@
+﻿{% extends "base.html" %}
+{% block title %}Log in · PhishGuard{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card p-4">
+        <h2 class="mb-3">Log in to PhishGuard</h2>
+        {% if form.errors %}
+          <div class="alert alert-danger">Invalid username or password. Please try again.</div>
+        {% endif %}
+        <form method="post" autocomplete="off">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" autocomplete="off" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Log in</button>
+        </form>
+        <p class="text-muted mt-3 mb-0 small">
+          Don't have an account? <a href="/register/">Create one here</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
