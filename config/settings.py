@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """
 Django settings for config project.
 
@@ -8,10 +9,16 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
+=======
+
+"""
+Django settings for config project.
+>>>>>>> 1cde4059ec32711ed37297061a644e10daaac544
 """
 
 from pathlib import Path
 
+<<<<<<< HEAD
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -26,6 +33,15 @@ SECRET_KEY = 'django-insecure-yx2kp=gk0^53p#o4gw$l+j&_&5-@^+=7b5%tgw2^18^t-0odnc
 DEBUG = True
 
 ALLOWED_HOSTS = []
+=======
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+SECRET_KEY = 'CHANGE-THIS-TO-A-NEW-SECRET-KEY'
+
+DEBUG = False
+
+ALLOWED_HOSTS = ['*']
+>>>>>>> 1cde4059ec32711ed37297061a644e10daaac544
 
 
 # Application definition
@@ -37,6 +53,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+<<<<<<< HEAD
     'accounts',
     'scanner',
     'reports',
@@ -45,6 +62,15 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+=======
+    'core',
+]
+
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+>>>>>>> 1cde4059ec32711ed37297061a644e10daaac544
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -53,12 +79,23 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+<<<<<<< HEAD
 ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [BASE_DIR / 'templates'],
+=======
+
+ROOT_URLCONF = 'config.urls'
+
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+>>>>>>> 1cde4059ec32711ed37297061a644e10daaac544
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -70,11 +107,18 @@ TEMPLATES = [
     },
 ]
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 1cde4059ec32711ed37297061a644e10daaac544
 WSGI_APPLICATION = 'config.wsgi.application'
 
 
 # Database
+<<<<<<< HEAD
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
+=======
+>>>>>>> 1cde4059ec32711ed37297061a644e10daaac544
 
 DATABASES = {
     'default': {
@@ -85,7 +129,10 @@ DATABASES = {
 
 
 # Password validation
+<<<<<<< HEAD
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
+=======
+>>>>>>> 1cde4059ec32711ed37297061a644e10daaac544
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -104,17 +151,25 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 # Internationalization
+<<<<<<< HEAD
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'UTC'
+=======
+
+LANGUAGE_CODE = 'en-us'
+
+TIME_ZONE = 'Asia/Kolkata'
+>>>>>>> 1cde4059ec32711ed37297061a644e10daaac544
 
 USE_I18N = True
 
 USE_TZ = True
 
 
+<<<<<<< HEAD
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
@@ -133,3 +188,28 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 LOGIN_URL = '/login/'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+=======
+# Static files
+
+STATIC_URL = '/static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
+
+
+# Email
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+LOGIN_URL = '/login/'
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+>>>>>>> 1cde4059ec32711ed37297061a644e10daaac544

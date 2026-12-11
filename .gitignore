@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿venv/
 __pycache__/
 *.py[cod]
@@ -5,3 +6,12 @@ __pycache__/
 *.log
 .env
 static/css/*.bak
+=======
+
+venv/
+__pycache__/
+*.py[cod]
+staticfiles/
+db.sqlite3
+.env
+>>>>>>> 1cde4059ec32711ed37297061a644e10daaac544
